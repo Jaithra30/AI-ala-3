@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Chatbot</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #e8f0fe;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .chat-container {
+      width: 400px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .header {
+      background: #1a73e8;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+    }
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .message {
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+    .user {
+      background: #d2e3fc;
+      align-self: flex-end;
+    }
+    .bot {
+      background: #e6f4ea;
+      align-self: flex-start;
+    }
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #0b5ed7;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="header">🎓 GMIU College Chatbot</div>
+    <div class="chat-box" id="chat-box">
+      <div class="message bot">Hi! I’m your college chatbot. Ask me anything about GMIU.</div>
+    </div>
+    <div class="input-area">
+      <input type="text" id="user-input" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const responses = {
+      "hi": "Hello! How can I help you?",
+      "hello": "Hi there! What can I do for you?",
+      "how are you": "I'm great, thanks for asking!",
+      "bye": "Goodbye! Have a great day!",
+      "college name": "Gyanmanjari Innovative University.",
+      "location": "The college is located in Bhavnagar, Gujarat.",
+      "courses": "We offer Diploma, B.Tech, BCA, and MCA programs.",
+      "principal": "The principal is Dr. Jignesh M. Patel.",
+      "placement": "We have a dedicated placement cell with excellent records.",
+      "canteen": "Yes, we have a clean and hygienic canteen.",
+      "library": "Our library has 10,000+ books and digital journals.",
+      "wifi": "Yes, the campus has high-speed Wi-Fi.",
+      "hostel": "Separate hostels are available for boys and girls.",
+      "labs": "Labs are fully equipped for practical learning.",
+      "fees": "Fees depend on the course; check the admission office for details.",
+      "scholarship": "Scholarships are available for meritorious students.",
+      "sports": "We have both indoor and outdoor sports facilities.",
+      "events": "Annual cultural and technical fests are held every year.",
+      "contact": "You can reach us at info@gmiu.edu.in or +91-1234567890.",
+      "transport": "Yes, bus facilities are available from nearby areas.",
+      "admission": "Admissions are open for 2025. Apply online or visit campus.",
+      "faculty": "Our faculty are highly qualified and experienced.",
+      "attendance": "75% attendance is mandatory for all students.",
+      "exam": "Exams are conducted semester-wise.",
+      "library timing": "Library is open from 9 AM to 6 PM.",
+      "canteen menu": "Canteen offers Gujarati, Punjabi & South Indian meals.",
+      "placement companies": "Top recruiters include TCS, Infosys, and Wipro."
+    };
+
+    function sendMessage() {
+      const input = document.getElementById("user-input");
+      const chatBox = document.getElementById("chat-box");
+      const userText = input.value.trim();
+
+      if (userText === "") return;
+
+      appendMessage(userText, "user");
+
+      const reply = getBotResponse(userText);
+      setTimeout(() => appendMessage(reply, "bot"), 500);
+
+      input.value = "";
+    }
+
+    function appendMessage(text, sender) {
+      const chatBox = document.getElementById("chat-box");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = `message ${sender}`;
+      msgDiv.textContent = text;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+      input = input.toLowerCase();
+      return responses[input] || "Sorry, I don't have information on that. Try another question!";
+    }
+  </script>
+</body>
+</html>
